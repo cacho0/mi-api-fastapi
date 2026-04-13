@@ -1,7 +1,7 @@
 import requests
 
 # Configuración
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = "https://mi-api-fastapi-kjgs.onrender.com"
 
 # 1. Probar GET a todos los libros
 def prueba_get_todos():

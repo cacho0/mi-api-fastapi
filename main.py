@@ -3,6 +3,11 @@ from pydantic import BaseModel, Field
 
 app = FastAPI()
 
+@app.get("/")
+def raiz():
+    return {"mensaje": "API de libros funcionando correctamente", 
+            "endpoints_disponibles": ["/libros", "/libros/{id}"]}
+
 # Base de datos simulada
 libros_db = {
     1: "El Quijote",
@@ -20,6 +25,7 @@ class LibroRespuesta(BaseModel):
     id: int = Field(ge=0)
     titulo: str
     autor: str | None = None
+
 
 # GET - Todos los libros
 @app.get("/libros")
